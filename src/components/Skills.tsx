@@ -7,7 +7,7 @@ const skillCategories = [
     {
         title: "Programming Languages",
         icon: "💻",
-        skills: ["Python", "HTML5", "CSS3", "JavaScript"],
+        skills: ["Java", "Python", "HTML5", "CSS3", "JavaScript", "SQL"],
     },
     {
         title: "Frameworks & Libraries",
@@ -15,17 +15,18 @@ const skillCategories = [
         skills: [
             "FastAPI",
             "Pydantic",
+            "Streamlit",
+            "LangChain",
+            "LangGraph",
             "NumPy",
             "Pandas",
             "Matplotlib",
-            "React JS",
-            "Tailwind CSS",
         ],
     },
     {
-        title: "Data & Cloud Tools",
+        title: "AI / Dev Tools",
         icon: "☁️",
-        skills: ["Tableau", "Spreadsheets", "MySQL", "AWS", "Vercel", "Netlify"],
+        skills: ["FAISS", "Docker", "Git", "GitHub", "MySQL", "AWS", "Vercel"],
     },
     {
         title: "Languages",

@@ -6,7 +6,7 @@ const stats = [
     { value: "5", label: "IEEE Papers" },
     { value: "2", label: "Featured Projects" },
     { value: "9.3", label: "CGPA" },
-    { value: "1", label: "Operations Role" },
+    { value: "20", label: "Tech Sessions" },
 ];
 
 export default function Hero() {

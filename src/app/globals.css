@@ -134,6 +134,31 @@
   animation: pulse-glow 4s ease-in-out infinite;
 }
 
+@keyframes publication-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.publication-card {
+  animation: publication-breathe 7s ease-in-out infinite;
+}
+
+.publication-card-2 {
+  animation-delay: 0.8s;
+}
+
+.publication-card-3 {
+  animation-delay: 1.6s;
+}
+
+.publication-card-4 {
+  animation-delay: 2.4s;
+}
+
+.publication-card-5 {
+  animation-delay: 3.2s;
+}
+
 /* Background gradient orbs */
 .bg-orb {
   position: absolute;

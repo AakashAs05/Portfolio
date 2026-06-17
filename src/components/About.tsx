@@ -6,11 +6,12 @@ import { useInView } from "@/hooks/useInView";
 const techStack = [
     { name: "Python", icon: "PY" },
     { name: "FastAPI", icon: "FA" },
-    { name: "JavaScript", icon: "JS" },
+    { name: "Streamlit", icon: "ST" },
     { name: "Pydantic", icon: "PD" },
-    { name: "SQL", icon: "DB" },
-    { name: "Tableau", icon: "BI" },
-    { name: "React", icon: "RE" },
+    { name: "LangGraph", icon: "LG" },
+    { name: "FAISS", icon: "FS" },
+    { name: "Docker", icon: "DK" },
+    { name: "Gemini", icon: "GM" },
 ];
 
 export default function About() {
@@ -101,8 +102,8 @@ export default function About() {
                                 I&apos;m currently pursuing a Master&apos;s in Data Science &
                                 AI at the University of Sydney after completing my B.Tech in
                                 CSE with a specialization in AI & ML. My recent work includes
-                                a client-facing financial analysis capstone, an LLM-powered
-                                document intelligence project, IEEE-style research papers, and
+                                a client-facing financial analysis capstone, a production-style
+                                RAG assistant, IEEE-style research papers, and
                                 technical program coordination experience.
                             </p>
                         </div>
@@ -162,7 +163,7 @@ export default function About() {
                                         </p>
                                         <p className="text-text-muted text-xs">
                                             Building practical experience through capstone work,
-                                            LLM systems, and publications
+                                            RAG systems, and publications
                                         </p>
                                     </div>
                                     <span className="text-text-dim text-xs">Now</span>

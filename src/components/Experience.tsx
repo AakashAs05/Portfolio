@@ -58,7 +58,7 @@ export default function Experience() {
                                 Remote
                             </span>
                             <span className="bg-surface-lighter border border-border/50 text-text-muted text-xs px-3 py-1 rounded-full">
-                                Nov 2023 — Present
+                                Jan 2024 — Present
                             </span>
                         </div>
                     </div>
