@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { useInView } from "@/hooks/useInView";
 
@@ -47,17 +48,15 @@ export default function About() {
                             {/* Avatar */}
                             <div className="relative mb-6">
                                 <div className="absolute inset-0 bg-primary/20 rounded-3xl blur-2xl scale-110" />
-                                <div className="relative w-56 h-64 sm:w-64 sm:h-72 rounded-3xl overflow-hidden border border-border glow-blue">
+                                <div className="relative w-56 h-72 sm:w-64 sm:h-80 rounded-3xl overflow-hidden border border-border glow-blue">
                                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#2563eb_0%,#10203b_45%,#091221_100%)]" />
-                                    <div className="w-full h-full relative flex items-center justify-center">
-                                        <svg
-                                            className="w-24 h-24 text-text-dim"
-                                            fill="currentColor"
-                                            viewBox="0 0 24 24"
-                                        >
-                                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                                        </svg>
-                                    </div>
+                                    <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(3,8,18,0.02)_0%,rgba(3,8,18,0.08)_45%,rgba(3,8,18,0.28)_100%)]" />
+                                    <Image
+                                        src="/Aakash_S-Img.png"
+                                        alt="Portrait of Aakash Satheesh"
+                                        fill
+                                        className="object-cover object-top object-[56%_top] scale-[1.06]"
+                                    />
                                 </div>
                             </div>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const stats = [
@@ -87,23 +88,17 @@ export default function Hero() {
                             <div className="absolute inset-0 bg-primary/20 rounded-full blur-3xl scale-110" />
 
                             {/* Avatar */}
-                            <div className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-[2rem] overflow-hidden border-2 border-border glow-blue">
+                            <div className="relative w-[18rem] h-[22rem] sm:w-[20rem] sm:h-[25rem] lg:w-[23rem] lg:h-[29rem] rounded-[2.25rem] overflow-hidden border-2 border-border glow-blue">
                                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#2563eb_0%,#0f1d32_40%,#08111f_100%)]" />
                                 <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),transparent_35%)]" />
-                                <div className="relative w-full h-full flex items-center justify-center">
-                                    <div className="w-40 h-40 rounded-full border border-white/10 bg-white/5 flex items-center justify-center shadow-[0_0_60px_rgba(37,99,235,0.18)]">
-                                        <svg
-                                            className="w-24 h-24 text-text-dim"
-                                            fill="currentColor"
-                                            viewBox="0 0 24 24"
-                                        >
-                                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                                        </svg>
-                                    </div>
-                                    <div className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-black/25 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-text-muted">
-                                        Placeholder Portrait
-                                    </div>
-                                </div>
+                                <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(3,8,18,0.04)_0%,rgba(3,8,18,0.08)_45%,rgba(3,8,18,0.4)_100%)]" />
+                                <Image
+                                    src="/Aakash_S-Img.png"
+                                    alt="Portrait of Aakash Satheesh"
+                                    fill
+                                    priority
+                                    className="object-cover object-top object-[53%_top] scale-[1.06]"
+                                />
                             </div>
 
                             {/* Floating stat badges */}
