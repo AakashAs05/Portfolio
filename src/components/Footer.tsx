@@ -1,3 +1,5 @@
+import Monogram from "./Monogram";
+
 const navGroups = [
     {
         label: "Navigate",
@@ -39,8 +41,8 @@ export default function Footer() {
                 <div className="grid gap-12 border-t border-line-dark py-16 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
                     <div>
                         <div className="flex items-center gap-3">
-                            <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-chalk text-[0.7rem] font-semibold tracking-[0.08em] text-void">
-                                AS
+                            <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-chalk text-void">
+                                <Monogram className="h-full w-full" />
                             </span>
                             <span className="eyebrow text-chalk-muted">
                                 AI · Data · Automation

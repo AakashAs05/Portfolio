@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Monogram from "./Monogram";
 
 const navLinks = [
     { label: "About", href: "#about" },
@@ -63,9 +64,13 @@ export default function Navbar() {
 
             <nav className="wrap flex items-center justify-between py-4">
                 {/* Monogram */}
-                <a href="#hero" className="group flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-ink text-paper text-[0.7rem] font-semibold tracking-[0.08em] transition-colors duration-300 group-hover:bg-accent">
-                        AS
+                <a
+                    href="#hero"
+                    aria-label="Aakash Satheesh — back to top"
+                    className="group flex items-center gap-3"
+                >
+                    <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-ink text-paper transition-colors duration-300 group-hover:bg-accent">
+                        <Monogram className="h-full w-full" />
                     </span>
                     <span className="hidden sm:block">
                         <span className="block text-sm font-medium leading-tight text-ink">
