@@ -1,17 +1,18 @@
 "use client";
 
-import { useRef } from "react";
-import { useInView } from "@/hooks/useInView";
+import Reveal from "./Reveal";
 
 const skillCategories = [
     {
-        title: "Programming Languages",
-        icon: "💻",
-        skills: ["Java", "Python", "HTML5", "CSS3", "JavaScript", "SQL"],
+        k: "A",
+        title: "Languages",
+        note: "Fluent day-to-day",
+        skills: ["Python", "Java", "SQL", "JavaScript", "HTML5", "CSS3"],
     },
     {
+        k: "B",
         title: "Frameworks & Libraries",
-        icon: "🛠️",
+        note: "Building blocks",
         skills: [
             "FastAPI",
             "Pydantic",
@@ -24,70 +25,87 @@ const skillCategories = [
         ],
     },
     {
-        title: "AI / Dev Tools",
-        icon: "☁️",
+        k: "C",
+        title: "AI & Dev Tooling",
+        note: "Ship and operate",
         skills: ["FAISS", "Docker", "Git", "GitHub", "MySQL", "AWS", "Vercel"],
     },
     {
-        title: "Languages",
-        icon: "🌏",
+        k: "D",
+        title: "Spoken Languages",
+        note: "Five, comfortably",
         skills: ["English", "Tamil", "Hindi", "Kannada", "Telugu"],
     },
 ];
 
 export default function Skills() {
-    const ref = useRef<HTMLElement>(null);
-    const inView = useInView(ref);
-
     return (
-        <section id="skills" ref={ref} className="section-padding relative">
-            <div className="bg-orb w-[400px] h-[400px] bg-primary/10 top-0 right-0 absolute" />
-
-            <div className="max-w-7xl mx-auto">
-                {/* Section Header */}
-                <div
-                    className={`text-center mb-16 transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                        }`}
-                >
-                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-                        Skills & Expertise
-                    </h2>
-                    <p className="text-text-muted max-w-2xl mx-auto">
-                        Technical foundations I&apos;m building through coursework, projects,
-                        research, and applied tools.
-                    </p>
-                </div>
-
-                {/* Skills Grid */}
-                <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
-                    {skillCategories.map((cat, i) => (
-                        <div
-                            key={cat.title}
-                            className={`glass rounded-3xl p-6 card-hover transition-all duration-700 ${inView
-                                    ? "opacity-100 translate-y-0"
-                                    : "opacity-0 translate-y-8"
-                                }`}
-                            style={{ transitionDelay: `${200 + i * 100}ms` }}
-                        >
-                            <div className="flex items-center gap-3 mb-5">
-                                <span className="text-2xl">{cat.icon}</span>
-                                <h3 className="text-sm font-semibold text-white uppercase tracking-wider">
-                                    {cat.title}
-                                </h3>
-                            </div>
-                            <div className="flex flex-wrap gap-2">
-                                {cat.skills.map((skill) => (
-                                    <span
-                                        key={skill}
-                                        className="bg-surface-lighter border border-border/40 text-text-muted text-xs px-3 py-1.5 rounded-lg hover:text-white hover:border-primary/40 transition-all duration-300"
-                                    >
-                                        {skill}
-                                    </span>
-                                ))}
-                            </div>
+        <section id="skills" className="sect relative bg-void text-chalk">
+            <div className="wrap">
+                <Reveal>
+                    <div className="flex flex-col gap-5 border-t border-chalk/90 pt-6 sm:flex-row sm:items-end sm:justify-between">
+                        <div>
+                            <span className="index-tag text-chalk-muted">04 / CAPABILITIES</span>
+                            <h2 className="display mt-5 text-[2.4rem] text-chalk sm:text-[3.2rem]">
+                                The working{" "}
+                                <span className="serif-accent">toolkit</span>.
+                            </h2>
                         </div>
+                        <p className="max-w-sm text-sm leading-relaxed text-chalk-muted">
+                            Technical foundations built through coursework, capstone delivery,
+                            research, and hands-on tooling.
+                        </p>
+                    </div>
+                </Reveal>
+
+                <div className="mt-14 border-t border-line-dark">
+                    {skillCategories.map((cat, i) => (
+                        <Reveal key={cat.title} delay={i * 70}>
+                            <div className="group grid gap-6 border-b border-line-dark py-8 transition-colors duration-500 hover:bg-void-soft lg:grid-cols-[auto_0.9fr_1.6fr] lg:items-baseline lg:gap-10 lg:px-4">
+                                <span className="mono-label text-[0.7rem] text-accent">
+                                    {cat.k}
+                                </span>
+
+                                <div>
+                                    <h3 className="text-lg font-medium text-chalk">
+                                        {cat.title}
+                                    </h3>
+                                    <p className="mono-label mt-1.5 text-[0.66rem] uppercase tracking-[0.18em] text-chalk-muted">
+                                        {cat.note}
+                                    </p>
+                                </div>
+
+                                <div className="flex flex-wrap gap-2">
+                                    {cat.skills.map((skill) => (
+                                        <span key={skill} className="chip chip-dark">
+                                            {skill}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        </Reveal>
                     ))}
                 </div>
+
+                <Reveal delay={120}>
+                    <div className="mt-12 grid gap-6 sm:grid-cols-3">
+                        {[
+                            { v: "End-to-end", l: "From data ingestion to deployed interface" },
+                            { v: "Typed & tested", l: "Pydantic contracts over loose dictionaries" },
+                            { v: "Explainable", l: "Model output a human can actually audit" },
+                        ].map((item) => (
+                            <div
+                                key={item.v}
+                                className="rounded-2xl border border-line-dark p-6 transition-colors duration-400 hover:border-accent"
+                            >
+                                <p className="text-lg font-medium text-chalk">{item.v}</p>
+                                <p className="mt-2 text-sm leading-relaxed text-chalk-muted">
+                                    {item.l}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </Reveal>
             </div>
         </section>
     );

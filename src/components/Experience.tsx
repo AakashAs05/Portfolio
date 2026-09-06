@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import { useInView } from "@/hooks/useInView";
+import Reveal from "./Reveal";
 
 const contributions = [
     "Collaborated with the team to provide students with practical, project-based experience through a virtual internship program",
@@ -10,118 +9,123 @@ const contributions = [
     "Introduced a milestone-based reward initiative to improve participation, completion, and engagement within the program",
 ];
 
+const tools = [
+    "Program Coordination",
+    "Student Support",
+    "Technical Seminars",
+    "Virtual Internship Operations",
+];
+
 export default function Experience() {
-    const ref = useRef<HTMLElement>(null);
-    const inView = useInView(ref);
-
     return (
-        <section id="experience" ref={ref} className="section-padding relative">
-            <div className="bg-orb w-[350px] h-[350px] bg-blue-600/10 bottom-0 right-0 absolute" />
-
-            <div className="max-w-7xl mx-auto">
-                {/* Section Header */}
-                <div
-                    className={`text-center mb-16 transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                        }`}
-                >
-                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-                        Experience
-                    </h2>
-                    <p className="text-text-muted max-w-2xl mx-auto">
-                        Experience that reflects strong fundamentals in operations, structured
-                        systems, communication, and automation.
-                    </p>
-                </div>
-
-                {/* Experience Card */}
-                <div
-                    className={`glass rounded-3xl p-8 sm:p-10 card-hover max-w-4xl mx-auto transition-all duration-700 delay-200 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                        }`}
-                >
-                    {/* Header */}
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <section id="experience" className="sect relative">
+            <div className="wrap">
+                <Reveal>
+                    <div className="flex flex-col gap-5 border-t border-ink pt-6 sm:flex-row sm:items-end sm:justify-between">
                         <div>
-                            <div className="flex items-center gap-3 mb-2">
-                                <div className="w-10 h-10 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center">
-                                    <span className="text-primary font-bold text-lg">S</span>
-                                </div>
-                                <div>
-                                    <h3 className="text-xl font-bold text-white">ShadowFox</h3>
-                                    <p className="text-primary-light text-sm font-medium">
-                                        Student Program Operations & Technical Enablement
-                                    </p>
-                                </div>
-                            </div>
+                            <span className="index-tag text-faint">02 / EXPERIENCE</span>
+                            <h2 className="display mt-5 text-[2.4rem] sm:text-[3.2rem]">
+                                Operating <span className="serif-accent">programs</span>,
+                                <br className="hidden sm:block" /> not just projects.
+                            </h2>
                         </div>
-                        <div className="flex flex-wrap gap-2">
-                            <span className="bg-surface-lighter border border-border/50 text-text-muted text-xs px-3 py-1 rounded-full">
-                                Remote
-                            </span>
-                            <span className="bg-surface-lighter border border-border/50 text-text-muted text-xs px-3 py-1 rounded-full">
-                                Jan 2024 — Present
-                            </span>
-                        </div>
-                    </div>
-
-                    {/* Role */}
-                    <div className="mb-6">
-                        <span className="text-xs text-text-dim uppercase tracking-wider font-medium">
-                            Role
-                        </span>
-                        <p className="text-white font-medium mt-1">
-                            Program Coordinator
+                        <p className="max-w-sm text-sm leading-relaxed text-muted">
+                            Experience that reflects strong fundamentals in operations,
+                            structured systems, communication, and automation.
                         </p>
                     </div>
+                </Reveal>
 
-                    {/* Description */}
-                    <p className="text-text-muted leading-relaxed mb-6">
-                        At ShadowFox, I supported a virtual internship program by helping
-                        coordinate student onboarding, mentor alignment, communication, and
-                        learning flow across project-based cohorts. The role strengthened my
-                        skills in program operations, technical communication, student
-                        support, and presenting emerging topics such as AI/ML, Blockchain,
-                        and Data Analytics in a structured learning environment.
-                    </p>
-
-                    {/* Key Contributions */}
-                    <div className="mb-6">
-                        <h4 className="text-sm font-semibold text-primary-light uppercase tracking-wider mb-4">
-                            Key Contributions
-                        </h4>
-                        <ul className="space-y-3">
-                            {contributions.map((item, i) => (
-                                <li key={i} className="flex items-start gap-3">
-                                    <span className="mt-1.5 w-1.5 h-1.5 bg-primary rounded-full shrink-0" />
-                                    <span className="text-text-muted text-sm leading-relaxed">
-                                        {item}
-                                    </span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    {/* Tools */}
-                    <div>
-                        <h4 className="text-sm font-semibold text-primary-light uppercase tracking-wider mb-3">
-                            Tools & Technologies
-                        </h4>
-                        <div className="flex flex-wrap gap-2">
-                            {[
-                                "Program Coordination",
-                                "Student Support",
-                                "Technical Seminars",
-                                "Virtual Internship Operations",
-                            ].map((tool) => (
-                                <span
-                                    key={tool}
-                                    className="bg-primary/10 border border-primary/20 text-primary-light text-xs px-3 py-1.5 rounded-lg"
-                                >
-                                    {tool}
+                <Reveal delay={100}>
+                    <article className="mt-14 grid gap-10 border-t border-line pt-10 lg:grid-cols-[0.32fr_0.68fr] lg:gap-16">
+                        {/* Meta column */}
+                        <div className="lg:sticky lg:top-28 lg:self-start">
+                            <div className="flex items-center gap-4">
+                                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-lg font-semibold text-paper">
+                                    S
                                 </span>
-                            ))}
+                                <div>
+                                    <h3 className="text-xl font-semibold">ShadowFox</h3>
+                                    <p className="mono-label text-[0.7rem] text-faint">REMOTE</p>
+                                </div>
+                            </div>
+
+                            <dl className="mt-8 space-y-4 border-t border-line pt-6">
+                                <div>
+                                    <dt className="mono-label text-[0.66rem] uppercase tracking-[0.18em] text-faint">
+                                        Role
+                                    </dt>
+                                    <dd className="mt-1 text-sm font-medium">
+                                        Program Coordinator
+                                    </dd>
+                                </div>
+                                <div>
+                                    <dt className="mono-label text-[0.66rem] uppercase tracking-[0.18em] text-faint">
+                                        Scope
+                                    </dt>
+                                    <dd className="mt-1 text-sm font-medium">
+                                        Student Program Operations &amp; Technical Enablement
+                                    </dd>
+                                </div>
+                                <div>
+                                    <dt className="mono-label text-[0.66rem] uppercase tracking-[0.18em] text-faint">
+                                        Period
+                                    </dt>
+                                    <dd className="mt-1 inline-flex items-center gap-2 text-sm font-medium">
+                                        Jan 2024
+                                        <span className="h-px w-4 bg-line" />
+                                        Present
+                                        <span className="dot-live" />
+                                    </dd>
+                                </div>
+                            </dl>
                         </div>
-                    </div>
-                </div>
+
+                        {/* Body column */}
+                        <div>
+                            <p className="text-[1.15rem] leading-[1.65] tracking-[-0.01em] text-ink">
+                                At ShadowFox, I supported a virtual internship program by helping
+                                coordinate student onboarding, mentor alignment, communication,
+                                and learning flow across project-based cohorts.
+                            </p>
+                            <p className="mt-5 max-w-2xl leading-relaxed text-muted">
+                                The role strengthened my skills in program operations, technical
+                                communication, student support, and presenting emerging topics
+                                such as AI/ML, Blockchain, and Data Analytics in a structured
+                                learning environment.
+                            </p>
+
+                            <div className="mt-10">
+                                <p className="mono-label text-[0.66rem] uppercase tracking-[0.2em] text-faint">
+                                    Key contributions
+                                </p>
+                                <ul className="mt-4 border-t border-line">
+                                    {contributions.map((item, i) => (
+                                        <li
+                                            key={item}
+                                            className="group grid gap-3 border-b border-line py-5 sm:grid-cols-[auto_1fr] sm:gap-6"
+                                        >
+                                            <span className="mono-label text-[0.68rem] text-accent">
+                                                0{i + 1}
+                                            </span>
+                                            <span className="text-sm leading-relaxed text-muted transition-colors duration-300 group-hover:text-ink">
+                                                {item}
+                                            </span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+
+                            <div className="mt-8 flex flex-wrap gap-2">
+                                {tools.map((tool) => (
+                                    <span key={tool} className="chip">
+                                        {tool}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    </article>
+                </Reveal>
             </div>
         </section>
     );

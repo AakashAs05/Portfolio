@@ -2,150 +2,127 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import AvailabilityStamp from "./AvailabilityStamp";
 
 const stats = [
-    { value: "5", label: "IEEE Papers" },
-    { value: "2", label: "Featured Projects" },
-    { value: "9.3", label: "CGPA" },
-    { value: "20", label: "Tech Sessions" },
+    { value: "05", label: "IEEE Publications" },
+    { value: "20+", label: "Technical Sessions" },
+    { value: "9.3", label: "Undergrad CGPA" },
+    { value: "03", label: "Institutions Recognised" },
 ];
 
 export default function Hero() {
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
-        const timer = setTimeout(() => setVisible(true), 200);
+        const timer = setTimeout(() => setVisible(true), 120);
         return () => clearTimeout(timer);
     }, []);
 
+    const step = `transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+        }`;
+
     return (
-        <section
-            id="hero"
-            className="relative min-h-screen flex items-center section-padding pt-28 overflow-hidden"
-        >
-            {/* Background gradient orbs */}
-            <div className="bg-orb w-[500px] h-[500px] bg-primary/20 -top-40 -right-40 absolute" />
-            <div className="bg-orb w-[400px] h-[400px] bg-blue-600/15 bottom-20 -left-20 absolute" />
-
-            <div className="max-w-7xl mx-auto w-full">
-                <div className="grid lg:grid-cols-2 gap-12 items-center">
-                    {/* Left: Text */}
-                    <div
-                        className={`transition-all duration-1000 ${visible
-                                ? "opacity-100 translate-y-0"
-                                : "opacity-0 translate-y-8"
-                            }`}
-                    >
-                        <div className="inline-flex items-center gap-2 bg-surface-light/80 border border-border/50 rounded-full px-4 py-2 mb-6 shadow-[0_0_30px_rgba(59,130,246,0.08)]">
-                            <span className="w-2 h-2 bg-accent-green rounded-full animate-pulse" />
-                            <span className="text-xs text-text-muted font-medium">
-                                Student Portfolio • Open to Graduate Opportunities
+        <section id="hero" className="relative overflow-hidden pb-20 pt-32 sm:pb-24 lg:pb-28 lg:pt-44">
+            <div className="wrap relative">
+                <div className="grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+                    {/* ---- Left: statement ---- */}
+                    <div>
+                        <h1
+                            className={`display text-[2.35rem] sm:text-[3.5rem] lg:text-[4.6rem] xl:text-[5rem] ${step}`}
+                            style={{ transitionDelay: "0ms" }}
+                        >
+                            <span className="block">Aakash Satheesh</span>
+                            <span className="block text-faint">builds AI, data &amp;</span>
+                            <span className="block">
+                                <span className="serif-accent">automation</span> systems
+                                <span className="text-accent">.</span>
                             </span>
-                        </div>
-
-                        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                            Hi, I&apos;m Aakash Satheesh.
-                            <br />
-                            <span className="text-white/90">I&apos;m</span>{" "}
-                            <span className="gradient-text">Exploring AI, Data</span>
-                            <br />
-                            <span className="gradient-text">& Automation.</span>
                         </h1>
 
-                        <p className="text-text-muted text-lg max-w-xl mb-8 leading-relaxed">
-                            Master&apos;s student in Data Science & AI at the University of
-                            Sydney, building AI and full-stack projects through client-facing
-                            capstone work, document intelligence systems, research, and
-                            technical program experience.
+                        <p
+                            className={`mt-8 max-w-xl text-[1.0625rem] leading-relaxed text-muted ${step}`}
+                            style={{ transitionDelay: "110ms" }}
+                        >
+                            Data Science &amp; AI graduate of the University of Sydney. I build
+                            AI and full-stack products through client-facing capstone work,
+                            document intelligence systems, IEEE research, and technical program
+                            experience.
                         </p>
 
-                        <div className="flex flex-wrap gap-4">
-                            <a
-                                href="#contact"
-                                className="bg-primary hover:bg-primary-dark text-white font-medium px-7 py-3.5 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-primary/25 hover:scale-105"
-                            >
-                                Let&apos;s Connect
+                        <div
+                            className={`mt-10 flex flex-wrap items-center gap-3 ${step}`}
+                            style={{ transitionDelay: "200ms" }}
+                        >
+                            <a href="#projects" className="btn btn-solid">
+                                See selected work
+                                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}>
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+                                </svg>
                             </a>
-                            <a
-                                href="#projects"
-                                className="glass-light text-text hover:text-white font-medium px-7 py-3.5 rounded-full transition-all duration-300 hover:border-primary/40"
-                            >
-                                See My Work
+                            <a href="#contact" className="btn btn-ghost">
+                                Let&apos;s connect
                             </a>
                         </div>
                     </div>
 
-                    {/* Right: Avatar + Stats */}
+                    {/* ---- Right: portrait ---- */}
                     <div
-                        className={`relative flex justify-center transition-all duration-1000 delay-300 ${visible
-                                ? "opacity-100 translate-y-0"
-                                : "opacity-0 translate-y-8"
-                            }`}
+                        className={`relative mx-auto w-full max-w-[26rem] ${step}`}
+                        style={{ transitionDelay: "180ms" }}
                     >
-                        {/* Avatar Container */}
-                        <div className="relative">
-                            {/* Glow behind avatar */}
-                            <div className="absolute inset-0 bg-primary/20 rounded-full blur-3xl scale-110" />
+                        {/* Offset accent block */}
+                        <div className="absolute -bottom-4 -right-4 h-full w-full rounded-[2rem] bg-accent" />
+                        <div className="absolute -bottom-2 -right-2 h-full w-full rounded-[2rem] border border-ink/12" />
 
-                            {/* Avatar */}
-                            <div className="relative w-[18rem] h-[22rem] sm:w-[20rem] sm:h-[25rem] lg:w-[23rem] lg:h-[29rem] rounded-[2.25rem] overflow-hidden border-2 border-border glow-blue">
-                                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#2563eb_0%,#0f1d32_40%,#08111f_100%)]" />
-                                <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),transparent_35%)]" />
-                                <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(3,8,18,0.04)_0%,rgba(3,8,18,0.08)_45%,rgba(3,8,18,0.4)_100%)]" />
-                                <Image
-                                    src="/Aakash_S-Img.png"
-                                    alt="Portrait of Aakash Satheesh"
-                                    fill
-                                    priority
-                                    className="object-cover object-top object-[53%_top] scale-[1.06]"
-                                />
-                            </div>
+                        <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-ink bg-void">
+                            <Image
+                                src="/Aakash_S-Img.png"
+                                alt="Portrait of Aakash Satheesh"
+                                fill
+                                priority
+                                sizes="(max-width: 1024px) 90vw, 26rem"
+                                className="object-cover object-top object-[53%_top] scale-[1.04] grayscale-[18%] contrast-[1.03]"
+                            />
+                            <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(8,9,10,0.5)_100%)]" />
+                        </div>
 
-                            {/* Floating stat badges */}
-                            <div className="absolute -top-4 -right-8 sm:-right-12 animate-float">
-                                <StatBadge value={stats[0].value} label={stats[0].label} />
-                            </div>
-                            <div className="absolute top-1/4 -left-16 sm:-left-24 animate-float-delayed">
-                                <StatBadge value={stats[1].value} label={stats[1].label} />
-                            </div>
-                            <div className="absolute -bottom-4 -right-4 sm:-right-8 animate-float-slow">
-                                <StatBadge value={stats[2].value} label={stats[2].label} />
-                            </div>
-                            <div className="absolute bottom-1/4 -left-12 sm:-left-20 animate-float">
-                                <StatBadge value={stats[3].value} label={stats[3].label} />
-                            </div>
+                        {/* Floating hairline card */}
+                        <div className="float-slow absolute -left-4 top-10 hidden rounded-2xl border border-line bg-card/95 px-4 py-3 shadow-[0_16px_40px_-24px_rgba(8,9,10,0.4)] backdrop-blur sm:block">
+                            <p className="text-xl font-semibold leading-none">05</p>
+                            <p className="mono-label mt-1.5 text-[0.65rem] text-faint">
+                                IEEE PAPERS
+                            </p>
+                        </div>
+
+                        {/* Availability seal */}
+                        <div className="absolute -left-2 bottom-6 z-20 h-24 w-24 sm:-left-12 sm:bottom-8 sm:h-32 sm:w-32">
+                            <AvailabilityStamp />
                         </div>
                     </div>
                 </div>
 
-                {/* Bottom Stats Bar */}
+                {/* ---- Stat rail: spans the column-rule grid, content inset from every rule ---- */}
                 <div
-                    className={`mt-16 lg:mt-20 glass rounded-2xl px-6 py-6 grid grid-cols-2 sm:grid-cols-4 gap-6 transition-all duration-1000 delay-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                        }`}
+                    className={`mt-24 grid grid-cols-2 border-t border-line lg:mt-32 lg:-mx-6 lg:grid-cols-4 ${step}`}
+                    style={{ transitionDelay: "280ms" }}
                 >
-                    {stats.map((stat) => (
-                        <div key={stat.label} className="text-center">
-                            <p className="text-2xl sm:text-3xl font-bold text-white">
+                    {stats.map((stat, i) => (
+                        <div
+                            key={stat.label}
+                            className={`py-6 lg:px-6 ${i % 2 === 1 ? "border-l border-line pl-6" : ""
+                                } ${i > 0 ? "lg:border-l lg:border-line" : ""}`}
+                        >
+                            <p className="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
                                 {stat.value}
-                                {stat.value !== "9.3" && "+"}
                             </p>
-                            <p className="text-sm text-text-muted mt-1">{stat.label}</p>
+                            <p className="mono-label mt-2 text-[0.68rem] uppercase tracking-[0.18em] text-faint">
+                                {stat.label}
+                            </p>
                         </div>
                     ))}
                 </div>
             </div>
         </section>
-    );
-}
-
-function StatBadge({ value, label }: { value: string; label: string }) {
-    return (
-        <div className="glass rounded-2xl px-4 py-3 text-center min-w-[100px] animate-pulse-glow">
-            <p className="text-xl font-bold text-white">
-                {value}
-                {value !== "9.3" && "+"}
-            </p>
-            <p className="text-xs text-text-muted mt-0.5">{label}</p>
-        </div>
     );
 }
